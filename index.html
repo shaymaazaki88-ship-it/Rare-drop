@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rare Drop Encounter</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #e0c084;
+      font-family: 'Cinzel', serif;
+      text-align: center;
+    }
+
+    #screen {
+      animation: fadeIn 2s;
+    }
+
+    h1 {
+      font-family: 'Uncial Antiqua';
+      font-size: 50px;
+      text-shadow: 0 0 25px red;
+    }
+
+    p {
+      opacity: 0.8;
+      font-size: 20px;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 14px 35px;
+      font-size: 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Cinzel';
+    }
+
+    #yes {
+      background: linear-gradient(45deg, #8b0000, #ff0000);
+      color: white;
+      box-shadow: 0 0 20px red;
+    }
+
+    #no {
+      background: #222;
+      color: #aaa;
+      border: 1px solid #444;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="screen">
+  <p>Initializing drop...</p>
+</div>
+
+<audio id="hoverSound" src="https://www.myinstants.com/media/sounds/whoosh.mp3"></audio>
+<audio id="yesSound" src="https://www.myinstants.com/media/sounds/legendary-drop.mp3"></audio>
+<audio id="evilSound" src="https://www.myinstants.com/media/sounds/evil-laugh.mp3"></audio>
+
+<script>
+  const screen = document.getElementById("screen");
+
+  setTimeout(() => {
+    screen.innerHTML = "<p>Scanning player: MOOD...</p>";
+  }, 1500);
+
+  setTimeout(() => {
+    screen.innerHTML = "<p>Calculating emotional RNG...</p>";
+  }, 3000);
+
+  setTimeout(() => {
+    screen.innerHTML = "<p>Compatibility rate: ???</p>";
+  }, 4500);
+
+  setTimeout(() => {
+    showQuestion();
+  }, 6000);
+
+  function showQuestion() {
+    screen.innerHTML = `
+      <h1>MOOD... are you my rare drop?</h1>
+      <div class="buttons">
+        <button id="yes">YES 😏</button>
+        <button id="no">NO</button>
+      </div>
+    `;
+
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    let escapeCount = 0;
+
+    noBtn.addEventListener("mouseover", () => {
+      document.getElementById("hoverSound").play();
+      escapeCount++;
+
+      if (escapeCount === 1) {
+        noBtn.style.transform = "translateX(120px)";
+      } 
+      else if (escapeCount === 2) {
+        noBtn.style.position = "absolute";
+        noBtn.style.left = Math.random()*window.innerWidth + "px";
+        noBtn.style.top = Math.random()*window.innerHeight + "px";
+      }
+      else if (escapeCount === 3) {
+        noBtn.innerText = "MOOD WAIT 😭";
+      }
+      else if (escapeCount === 4) {
+        noBtn.style.transform = "scale(0.6)";
+      }
+      else if (escapeCount === 5) {
+        noBtn.style.opacity = "0";
+        setTimeout(()=> noBtn.style.opacity="1", 300);
+      }
+      else {
+        noBtn.style.left = Math.random()*window.innerWidth + "px";
+        noBtn.style.top = Math.random()*window.innerHeight + "px";
+      }
+    });
+
+    yesBtn.onclick = () => {
+      document.getElementById("yesSound").play();
+
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          flex-direction:column;
+          background: radial-gradient(circle, #000, #1a0000),
+                      url('https://images.unsplash.com/photo-1511512578047-dfb367046420');
+          background-size: cover;
+          background-blend-mode: overlay;
+          color: gold;
+          text-align:center;
+        ">
+          <h1 style="font-size:60px; text-shadow:0 0 40px gold;">
+            💎 MOOD ACQUIRED 💎
+          </h1>
+
+          <p style="font-size:22px;">
+            Legendary Drop Confirmed.
+          </p>
+
+          <p style="font-size:18px; opacity:0.7;">
+            You can no longer escape this quest 😈
+          </p>
+        </div>
+      `;
+
+      setTimeout(()=>{
+        document.getElementById("evilSound").play();
+      }, 800);
+    };
+  }
+</script>
+
+</body>
+</html>
